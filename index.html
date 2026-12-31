@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Hogwarts sorting quiz</title>
+<meta name="description" content="A 12-question Hogwarts house sorting quiz built on moral dilemmas. Each person types a name, taps one answer per question and gets sorted into a house, with a short character reading and a running list of everyone sorted. Dusk plum castle scene, with results in full house color. A slow, eerie music-box waltz plays with light vinyl crackle, with a mute button. Also called a Harry Potter house quiz or personality quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{color-scheme:dark;margin:0;background:#2b1b38;color:#fbf3ff;font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+body.S{background:#125c40;color:#f1fff8}
+body.H{color-scheme:light;background:#f6c62f;color:#261c05}
+h1,h2{font-family:Almendra,Georgia,serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,9vw,52px)}
+main{max-width:620px;margin:auto;padding:28px 20px 40px}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit;min-height:52px;border-radius:10px}
+button{cursor:pointer;border:0;font-weight:700;padding:10px 20px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.go{background:#fbf3ff;color:#2b1b38;width:100%}
+.quiet{background:none;padding-inline:0;text-decoration:underline;text-underline-offset:4px}
+small{font-size:14px;opacity:.85}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#mus{position:fixed;z-index:2;top:12px;right:14px;min-height:44px;padding:6px 14px;font-size:15px;background:#2b1b38;color:#fbf3ff}
+</style></head><body><button id="mus" aria-pressed="false">Music off</button>
+<section id="start">
+<style>#art{display:block;width:100%;height:44vh;min-height:250px;max-height:460px}#start p{margin:10px 0 22px}label{display:block;font-weight:700;margin-bottom:6px}#who{width:100%;padding:0 16px;background:#432d55;border:2px solid #a98bc0;margin-bottom:12px;font-size:18px}#past{margin-top:32px}#past h2{font-size:26px}#past ul{list-style:none;padding:0;margin:8px 0}#past li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #6b4f80;overflow-wrap:anywhere}#past b{flex:none}</style>
+<svg id="art" viewBox="0 0 800 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A castle on a cliff above a lake at dusk">
+<defs><linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2b63"/><stop offset="1" stop-color="#e58a86"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b86a80"/><stop offset="1" stop-color="#2b1b38"/></linearGradient></defs>
+<path fill="url(#k)" d="M0 0h800v380H0z"/><circle cx="510" cy="112" r="46" fill="#ffe6c9"/>
+<path fill="#b56684" d="M0 300Q120 210 240 270T470 250T800 235V390H0z"/><path fill="#834a73" d="M0 335Q150 275 300 320T620 290T800 320V390H0z"/>
+<g fill="#3a2349"><path d="M215 385Q250 318 300 312H505Q560 325 595 385z"/><path d="M290 225h220v100H290zM300 165h42v160h-42zM375 125h54v200h-54zM462 180h40v145h-40zM345 200h32v120h-32zM430 215h34v100h-34zM525 235h30v95h-30zM505 262h30v60h-30z"/><path d="M292 167l29-62 29 62zM366 127l36-86 36 86zM455 182l27-58 27 58zM518 237l22-46 22 46zM340 202l21-42 21 42zM425 217l22-34 22 34z"/></g>
+<g fill="#563567"><path d="M300 165h11v150h-11zM375 125h13v190h-13zM462 180h10v135h-10zM525 235h8v90h-8z"/></g>
+<g fill="#ffd98a"><path d="M320 195q5-9 10 0v17h-10zM398 160q6-11 12 0v22h-12zM398 215q6-11 12 0v22h-12zM480 210q5-9 10 0v16h-10zM538 260q4-8 9 0v13h-9zM325 262q5-9 10 0v18h-10zM352 262q5-9 10 0v18h-10zM440 262q5-9 10 0v18h-10zM467 262q5-9 10 0v18h-10z"/><path d="M386 312v-26q16-24 32 0v26z"/></g>
+<path fill="url(#w)" d="M0 380h800v80H0z"/><g fill="#ffd98a" opacity=".5"><path d="M380 392h46v4h-46zM390 406h28v4h-28zM325 398h22v3h-22zM462 400h24v3h-24zM394 422h20v3h-20z"/></g>
+<path fill="#2b1b38" d="M0 460v-92q40-22 70 12t95 30 80 50zM800 460v-110q-50 0-75 38t-90 32-70 40z"/>
+</svg>
+<main><h1>Which house are you?</h1><p>Twelve hard choices, and no right answers.</p>
+<form id="f"><label for="who">Your name</label><input id="who" maxlength="30" autocomplete="off"><button class="go">Begin the sorting</button></form>
+<div id="past" hidden><h2>Sorted so far</h2><ul id="list"></ul><button class="quiet" id="clear">Clear list</button></div>
+<p><small>An unofficial quiz made for fun.</small></p></main></section>
+
+<main id="quiz" hidden>
+<style>#bar{height:8px;border-radius:4px;background:#4d3560;margin:18px 0 30px;overflow:hidden}#bar i{display:block;height:100%;background:#f0a09a;transition:width .25s}#q{font-size:clamp(28px,7vw,38px);margin-bottom:24px;outline:0}#opts{display:grid;gap:12px;margin-bottom:16px}#opts button{text-align:left;background:#432d55;border:2px solid #6b4f80;font-weight:500;font-size:18px;min-height:62px}#opts button[aria-pressed=true]{border-color:#f0a09a;background:#5a3c70}@media(hover:hover){#opts button:hover{border-color:#f0a09a}}</style>
+<div id="n"></div><div id="bar"><i></i></div><h2 id="q" tabindex="-1"></h2><div id="opts"></div><button class="quiet" id="back">Back</button></main>
+
+<main id="result" hidden>
+<style>#result{min-height:100%;display:flex;flex-direction:column;justify-content:center}#house{font-size:clamp(56px,17vw,104px);outline:0;margin:4px 0 14px}#name{font-size:22px;overflow-wrap:anywhere}#trait{font-size:20px;margin:0 0 32px}#result .go{margin-top:18px}.H .go{background:#261c05;color:#fff6d8}</style>
+<div id="name"></div><h1 id="house" tabindex="-1"></h1><p id="trait"></p><button class="go" id="next">Sort someone else</button><button class="quiet" id="again">Change my answers</button></main>
+<script>{
+// key: the house behind options A–D (G, H, R, S). All four are scored; HOUSE turns the winner into the result shown.
+const Q=[
+["Your best friend cheated on an exam, and an innocent student is being blamed. What do you do?","HRGS","Persuade your friend to confess, and go with them","Gather proof that clears the innocent student","Tell the professor the truth, even if it costs the friendship","Quietly arrange for the whole matter to be dropped"],
+["You learn by accident that a classmate is a werewolf. Nobody else knows. What do you do?","SGHR","Keep it to yourself. Knowledge like that is worth having","Tell them face to face that you know","Guard their secret and offer your friendship","Study the risks before deciding who should know"],
+["The castle library is on fire. You have time for one thing. What do you go back for?","RHSG","The only copy of a book that could cure thousands","The caretaker's frightened old cat","Your own work, which took you years","Anyone who might still be inside"],
+["A dying wizard asks if his lost son ever forgave him. You know he did not. What do you say?","GSRH","The truth, as gently as you can","Something that comforts him without quite lying","Why his son felt that way, so he can understand","Yes. Let him rest in peace"],
+["You can go back in time and undo your worst mistake, but it would erase your friend's happiest day. What do you do?","SRHG","Go back, then make it up to them","Work out whether any change could spare you both","Leave it. Their happiness matters more","Tell your friend everything and face the choice together"],
+["Your team wins the cup. Later you discover the winning goal was unfair, and nobody noticed. What do you do?","RGSH","Check the rules to see if it truly counted","Announce it and hand back the cup","Keep the cup. The other team would have","Tell your teammates and decide together"],
+["A hungry family steals from a shopkeeper who is barely getting by. You are the only witness. What do you do?","HSGR","Pay the shopkeeper yourself and say nothing","Broker a deal so the family can work off the debt","Speak up in the family's defense","Find out why they are hungry and fix the cause"],
+["A potion would make you brilliant for life, but a stranger would lose their talent. What do you do?","GRHS","Destroy it so nobody can ever drink it","Refuse to decide until you know exactly how it works","Leave it. No stranger should pay for your gift","Drink it, and do enough good to make up for it"],
+["Someone who bullied you for years is now being bullied. What do you do?","RHSG","Ask what made them cruel before you decide","Sit with them afterward and listen","Help, and make sure they remember who helped","Step in at once, whatever they did to you"],
+["Breaking an unjust law would save an innocent person but put your family in danger. What do you do?","SGRH","Pretend to obey while working against it in secret","Break it openly and take the consequences","Search the law for a loophole","Keep your family safe first, then help in small ways"],
+["You and a friend are competing for the same prize. You find out they need it far more than you do. What do you do?","HRGS","Step aside and never tell them why","Look for a way the prize could help you both","Tell them what you know and agree to a fair contest","Compete your hardest. You earned your chance too"],
+["The Sorting Hat's last question: you can save your closest friend or five strangers. What do you do?","GSHR","Try to save all six, even if I might fail","Refuse the choice and bargain for a better one","Save my friend. I could never abandon them","Save the five. More lives matter more"]];
+const N={S:"Slytherin",H:"Hufflepuff"},HOUSE={G:"H",H:"H",R:"S",S:"S"},T={
+G:"You do the right thing out loud, even when it costs you. The Hat saw someone who will always stand beside people who need it.",
+H:"You think about who gets hurt before anything else. The Hat saw kindness that doesn't wait to be thanked.",
+R:"You look past the obvious answer until you find a better one. The Hat saw a sharp mind that is very hard to fool.",
+S:"You keep your nerve and find the way through that others miss. The Hat saw someone who gets things done."};
+const $=i=>document.getElementById(i);
+// Original music-box waltz in D minor, synthesized live. Six eighths a bar, 0 = rest.
+const M=[[81,0,77,0,76,0],[80,0,0,77,74,0],[75,0,74,0,70,0],[73,0,0,0,0,0],[74,77,80,0,79,0],[82,0,81,0,76,0],[77,0,73,0,70,0],[74,0,0,0,0,0]],
+B=[38,38,39,37,38,34,33,38],C=[[53,57],[53,56],[55,58],[52,58],[53,57],[53,58],[52,55],[53,57]];
+let ac,out,wet,on=false,want=true,step=0,at=0,tick;
+try{want=localStorage.getItem("music")!="off"}catch{}
+const hz=m=>440*2**((m-69)/12);
+function tone(f,t,g,d,type="sine",attack=.004){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=f;o.detune.value=Math.random()*14-7;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+attack);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v);v.connect(out);v.connect(wet);o.start(t);o.stop(t+d+.05)}
+const bell=(m,t,g=.16)=>{const f=hz(m);tone(f,t,g,2.6);tone(f*2,t,g*.35,1.5);tone(f*4.1,t,g*.14,.5)};
+// iOS: the silent switch mutes Web Audio unless the page counts as media playback. Safari 17+ has
+// navigator.audioSession; a looping silent clip does the same on older iOS and inside app web views.
+let clip,dead=false,woke=0,seen=-1,seenAt=0;
+function session(v){
+ try{if(navigator.audioSession)navigator.audioSession.type=v?"playback":"auto"}catch{}
+ try{if(!clip&&v){const n=4000,b=new ArrayBuffer(44+n),d=new DataView(b),w=(o,x)=>[...x].forEach((c,i)=>d.setUint8(o+i,c.charCodeAt(0)));
+  w(0,"RIFF");d.setUint32(4,36+n,true);w(8,"WAVEfmt ");d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,"data");d.setUint32(40,n,true);new Uint8Array(b,44).fill(128);
+  clip=new Audio(URL.createObjectURL(new Blob([b],{type:"audio/wav"})));clip.loop=true;clip.setAttribute("playsinline","")}
+  if(v)clip.play().catch(()=>{});else clip?.pause()}catch{}}
+// An alarm, call or Siri stops the audio. Any tap restarts it; if that fails, the next tap rebuilds it.
+function wake(){
+ if(!on||!ac)return;
+ if(clip?.paused)clip.play().catch(()=>{});
+ if(ac.state=="running"&&!dead)return;
+ woke=Date.now();
+ if(dead||ac.state=="closed"){const old=ac;ac=null;at=0;dead=false;seen=-1;if(old.state!="closed")old.close().catch(()=>{})}
+ music(true);const mine=ac;setTimeout(()=>{if(on&&ac==mine&&!document.hidden&&ac.state!="running")dead=true},500)}
+for(const e of["touchend","click","keydown"])document.addEventListener(e,wake,true);
+function setup(){
+ ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=0;const lim=ac.createDynamicsCompressor();lim.connect(ac.destination);
+ // vinyl: soft top end, slow pitch wobble at 33 rpm, sparse crackle and faint hiss
+ const top=ac.createBiquadFilter(),wow=ac.createDelay(.1),rpm=ac.createOscillator(),dep=ac.createGain();top.type="lowpass";top.frequency.value=5200;wow.delayTime.value=.02;rpm.frequency.value=.555;dep.gain.value=.0011;rpm.connect(dep);dep.connect(wow.delayTime);rpm.start();out.connect(top);top.connect(wow);wow.connect(lim);
+ const R=ac.sampleRate,cb=ac.createBuffer(1,R*9|0,R),cd=cb.getChannelData(0),cs=ac.createBufferSource();for(let i=0;i<cd.length;i++)cd[i]=(Math.random()*2-1)*.004;
+ for(let k=0;k<110;k++){const i=Math.random()*(cd.length-200)|0,a=.03+.16*Math.random()**4,l=8+Math.random()*50|0;for(let j=0;j<l;j++)cd[i+j]+=(Math.random()*2-1)*a*(1-j/l)}
+ cs.buffer=cb;cs.loop=true;cs.connect(out);cs.start();
+ const n=ac.sampleRate*3.5|0,ir=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3}
+ wet=ac.createConvolver();wet.buffer=ir;const wg=ac.createGain();wg.gain.value=.55;wet.connect(wg);wg.connect(out);
+ const wind=ac.createBufferSource(),lp=ac.createBiquadFilter(),g=ac.createGain(),lfo=ac.createOscillator(),lg=ac.createGain();wind.loop=true;
+ const w=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),wd=w.getChannelData(0);for(let i=0;i<wd.length;i++)wd[i]=Math.random()*2-1;wind.buffer=w;
+ lp.type="bandpass";lp.frequency.value=420;lp.Q.value=5;lfo.frequency.value=.09;lg.gain.value=220;lfo.connect(lg);lg.connect(lp.frequency);g.gain.value=.07;wind.connect(lp);lp.connect(g);g.connect(out);wind.start();lfo.start()}
+function sched(){
+ // Safari can report "running" with a frozen clock after an interruption
+ const now=Date.now();if(ac.currentTime!=seen){seen=ac.currentTime;seenAt=now;dead=false}else if(ac.state=="running"&&now-seenAt>1500)dead=true;
+ if(at<ac.currentTime)at=ac.currentTime+.05;
+ while(at<ac.currentTime+.4){const b=(step/6|0)%8,e=step%6,round=(step/48|0)%2,m=M[b][e];
+  if(m){bell(m,at);if(round)bell(m-12,at+.03,.07)}
+  if(!e){tone(hz(B[b]),at,.2,2.4,"triangle",.05);tone(hz(B[b]+12),at,.07,2.6,"triangle",.5)}
+  if(e==2||e==4)C[b].forEach(c=>tone(hz(c),at,.045,.7,"triangle",.02));
+  if(round&&b%4==3&&e==1)tone(hz(b==3?85:86),at,.035,2.6,"sine",1.2);
+  at+=.33+(b==7||b==3?.03:0);step++}}
+function music(v){on=v;session(v);seenAt=Date.now();try{if(v&&!ac)setup()}catch{on=false}
+ clearInterval(tick);if(ac){if(on){ac.resume().catch(()=>{});at=Math.max(at,ac.currentTime+.1);tick=setInterval(sched,100);sched()}out.gain.cancelScheduledValues(ac.currentTime);out.gain.setTargetAtTime(on?.7:0,ac.currentTime,.25)}
+ $("mus").textContent=on?"Music on":"Music off";$("mus").setAttribute("aria-pressed",on)}
+const sting=h=>{if(on)(h=="S"?[50,56,62,68,74]:[50,57,62,66,69,74]).forEach((m,i)=>bell(m,ac.currentTime+.05+i*.13,.13))};
+document.addEventListener("visibilitychange",()=>{if(!ac||!on)return;if(document.hidden){clearInterval(tick);clip?.pause();ac.suspend().catch(()=>{})}else music(true)});
+let s={v:"start",i:0,a:[],name:""},past=[];
+try{past=JSON.parse(localStorage.getItem("sorted"))||[]}catch{}
+const save=()=>{try{localStorage.setItem("sorted",JSON.stringify(past))}catch{}};
+// normal four-house sorting; a tie goes to the tied house picked most recently
+const sort=a=>{const p={G:0,H:0,R:0,S:0},k=a.map((c,i)=>Q[i][1][c]);k.forEach((h,i)=>p[h]+=i==11?1.5:1);const m=Math.max(...Object.values(p));return k.reverse().find(h=>p[h]==m)};
+function draw(focus){
+ for(const v of["start","quiz","result"])$(v).hidden=s.v!=v;
+ document.body.className="";
+ if(s.v=="start"){$("who").value=s.name;$("past").hidden=!past.length;$("list").replaceChildren(...past.map(p=>{const l=document.createElement("li"),a=document.createElement("span"),b=document.createElement("b");a.textContent=p.n;b.textContent=N[p.h];l.append(a,b);return l}))}
+ if(s.v=="quiz"){const q=Q[s.i];$("n").textContent=`Question ${s.i+1} of 12`;$("bar").firstChild.style.width=(s.i+1)/12*100+"%";$("q").textContent=q[0];
+  $("opts").replaceChildren(...q.slice(2).map((t,c)=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-pressed",s.a[s.i]===c);b.onclick=()=>{s.a[s.i]=c;if(s.i<11)s.i++;else finish();draw(1)};return b}));if(focus)$("q").focus({preventScroll:true})}
+ if(s.v=="result"){const w=sort(s.a),h=HOUSE[w];document.body.className=h;$("name").textContent=s.name?s.name+", you belong in":"You belong in";$("house").textContent=N[h];$("trait").textContent=T[w];
+  if(focus)$("house").focus({preventScroll:true})}
+ if(focus)scrollTo(0,0)}
+function finish(){const e={n:s.name||"Mystery student",h:HOUSE[sort(s.a)]};if(s.redo)past[past.length-1]=e;else past.push(e);s.redo=0;s.v="result";save();sting(e.h)}
+$("mus").onclick=()=>{if(Date.now()-woke<700)return;want=!on;music(want);try{localStorage.setItem("music",want?"on":"off")}catch{}};
+$("f").onsubmit=e=>{e.preventDefault();if(want&&!on)music(true);s={v:"quiz",i:0,a:[],name:$("who").value.trim()};draw(1)};
+$("who").oninput=e=>s.name=e.target.value;
+$("back").onclick=()=>{if(s.i)s.i--;else s.v="start";draw(1)};
+$("next").onclick=()=>{s={v:"start",i:0,a:[],name:""};draw(1)};
+$("again").onclick=()=>{s.v="quiz";s.i=0;s.redo=1;draw(1)};
+$("clear").onclick=()=>{past=[];save();draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({...s,q:2}));
+const boot=d=>{if(d?.q==2)s=d;draw()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script></body></html>
